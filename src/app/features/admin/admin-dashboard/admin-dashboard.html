@@ -1,0 +1,13 @@
+<div>
+  <!-- Menu avec bouton Logout aligné à droite -->
+  <div class="flex justify-content-end">
+    <p-button label="Logout" (onClick)="logout()" />
+  </div>
+
+  <div>
+    <!-- Zone où les routes enfants s'affichent -->
+    <!-- TenantList s'affiche ici via router-outlet -->
+    <router-outlet />
+  </div>
+
+</div>

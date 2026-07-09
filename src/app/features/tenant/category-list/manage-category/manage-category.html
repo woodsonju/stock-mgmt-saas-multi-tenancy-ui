@@ -1,0 +1,46 @@
+<!--ManageCategory = Formulaire pour CRÉER une catégorie-->
+<!--
+  → Champs : name + description
+  → Boutons : Save + Cancel
+  → Gestion des erreurs de validation
+  → Redirection vers CategoryList après succès
+-->
+
+<div>
+  <h1>Manage Category</h1>
+  <!--
+    Direction colonne (verticale)
+    gap entre les champs
+  -->
+  <div class="flex flex-column gap-3">
+    <!-- Champ Name -->
+    <div>
+      <p-floatlabel variant="on">
+        <input pInputText id="name" name="name" [(ngModel)]="categoryRequest().name" autocomplete="off" />
+        <label for="on_label">Category Name</label>
+      </p-floatlabel>
+      @if (hasError('name'))  {
+        <small class="text-red-500">{{getErrorMsg('name')}}</small>
+      }
+    </div>
+    <!-- Champ Description -->
+    <div>
+      <p-floatlabel variant="on">
+        <input pInputText id="description" name="description" [(ngModel)]="categoryRequest().description" autocomplete="off" />
+        <label for="on_label">Description</label>
+      </p-floatlabel>
+      @if (hasError('description'))  {
+        <small class="text-red-500">{{getErrorMsg('description')}}</small>
+      }
+    </div>
+    <div  class="flex gap-3">
+      <div>
+        <p-button label="Save" (onClick)="saveCategory()" />
+      </div>
+      <div>
+        <p-button label="Cancel" variant="text" severity="info" (onClick)="backToCategories()" />
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,75 @@
+<div>
+  <h1>Manage User</h1>
+
+  <div class="flex flex-column gap-3">
+
+    <!-- Champ Role -->
+    <div>
+      <p-floatlabel variant="on">
+        <p-select [options]="roles" [(ngModel)]="selectedRole"  placeholder="Select a role" />
+      </p-floatlabel>
+    </div>
+
+    <!-- Champ First Name -->
+    <div>
+      <p-floatlabel variant="on">
+        <input pInputText id="firstname" name="firstname" [(ngModel)]="userRequest().firstName" autocomplete="off" />
+        <label for="on_label">First Name</label>
+      </p-floatlabel>
+      @if (hasError('firstname'))  {
+        <small class="text-red-500">{{getErrorMsg('firstname')}}</small>
+      }
+    </div>
+    <!-- Champ Last Name -->
+    <div>
+      <p-floatlabel variant="on">
+        <input pInputText id="lastname" name="lastname" [(ngModel)]="userRequest().lastName" autocomplete="off" />
+        <label for="on_label">Last Name</label>
+      </p-floatlabel>
+      @if (hasError('lastname'))  {
+        <small class="text-red-500">{{getErrorMsg('lastname')}}</small>
+      }
+    </div>
+    <!-- Champ Email -->
+    <div>
+      <p-floatlabel variant="on">
+        <input pInputText id="email" name="email" [(ngModel)]="userRequest().email" autocomplete="off" />
+        <label for="on_label">Email</label>
+      </p-floatlabel>
+      @if (hasError('email'))  {
+        <small class="text-red-500">{{getErrorMsg('email')}}</small>
+      }
+    </div>
+    <!-- Champ Username -->
+    <div>
+      <p-floatlabel variant="on">
+        <input pInputText id="username" name="username" [(ngModel)]="userRequest().username" autocomplete="off" />
+        <label for="on_label">Username</label>
+      </p-floatlabel>
+      @if (hasError('username'))  {
+        <small class="text-red-500">{{getErrorMsg('username')}}</small>
+      }
+    </div>
+
+    <!-- Champ Password -->
+    <div>
+      <p-floatlabel variant="on">
+        <input pInputText type="password"  id="password" name="password" [(ngModel)]="userRequest().password" autocomplete="off" />
+        <label for="on_label">Password</label>
+      </p-floatlabel>
+      @if (hasError('password'))  {
+        <small class="text-red-500">{{getErrorMsg('password')}}</small>
+      }
+    </div>
+
+    <div  class="flex gap-3">
+      <div>
+        <p-button label="Save" (onClick)="saveUser()" />
+      </div>
+      <div>
+        <p-button label="Cancel" variant="text" severity="info" (onClick)="backToUsers()" />
+      </div>
+    </div>
+  </div>
+
+</div>

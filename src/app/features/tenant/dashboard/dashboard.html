@@ -1,0 +1,67 @@
+<div>
+
+  <!-- Menu principal avec bouton Logout -->
+  <div class="flex justify-content-between align-items-center bg-gray-300">
+    <!--          ↑ justify-content-between :
+                  → Menu à gauche
+                  → Logout à droite
+                  → Séparés par un espace maximum -->
+
+    <!-- Liens de navigation (gauche) -->
+    <div class="flex gap-3 align-items-center">
+      <span>SaaS Stock App Multi Tenant</span>
+      <!-- Boutons de navigation -->
+      <p-button variant="text" severity="info" label="Categories"  (click)="navigateTo('category')"/>
+      <p-button variant="text" severity="info" label="Products"  (click)="navigateTo('product')"/>
+      <p-button variant="text" severity="info" label="Stock" (click)="navigateTo('stock-mvt')"/>
+      <p-button variant="text" severity="info" label="Users" (click)="navigateTo('user-list')"/>
+    </div>
+
+
+    <!-- Bouton Logout (droite) -->
+    <div>
+      <p-button label="Logout" severity="danger" (click)="logout()" />
+    </div>
+  </div>
+
+    <!-- Zone de contenu des pages enfants -->
+    <div class="p-3">
+      <h1>Welcome to the tenant dashboard</h1>
+      <!-- Zone où les routes enfants s'affichent -->
+      <router-outlet />
+      <!--  ↑ Les composants enfants s'affichent ici
+          /app/categories  → CategoriesList
+          /app/products    → ProductList
+          /app/stock-mvt   → StockMvt
+  -->
+    </div>
+
+
+</div>
+
+
+
+
+<!--<div>-->
+<!--  <div class="flex gap-3 align-items-center bg-gray-100 p-3">-->
+<!--    <span>SaaS Stock App - Multi Tenant</span>-->
+<!--    &lt;!&ndash; Boutons de navigation &ndash;&gt;-->
+<!--    <p-button variant="text" severity="info" label="Categories"  (click)="navigateTo('category')"/>-->
+<!--    <p-button variant="text" severity="info" label="Products"  (click)="navigateTo('product')"/>-->
+<!--    <p-button variant="text" severity="info" label="Stock" (click)="navigateTo('stock-mvt')"/>-->
+<!--    <p-button variant="text" severity="info" label="Users" (click)="navigateTo('user-list')"/>-->
+<!--  </div>-->
+
+
+<!--  <div class="p-3">-->
+<!--    &lt;!&ndash; Zone où les routes enfants s'affichent &ndash;&gt;-->
+<!--    <router-outlet />-->
+<!--    &lt;!&ndash;  ↑ Les composants enfants s'affichent ici-->
+<!--        /app/categories  → CategoriesList-->
+<!--        /app/products    → ProductList-->
+<!--        /app/stock-mvt   → StockMvt-->
+<!--&ndash;&gt;-->
+<!--  </div>-->
+<!--</div>-->
+
+

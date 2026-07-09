@@ -1,0 +1,84 @@
+<p-toast position="top-right" />
+<div class="flex justify-content-center align-items-center">
+  <div class="flex flex-column gap-3">
+    <h1>Subscribe for an account</h1>
+    <div  class="flex gap-3">
+      <div class="flex flex-column gap-2">
+        <h1>Company infos</h1>
+        <div>
+          <p-floatlabel variant="on">
+            <input pInputText id="companyName" name="companyName" [(ngModel)]="registerTenantRequest.companyName" autocomplete="off" />
+            <label for="on_label">Company name</label>
+          </p-floatlabel>
+          @if (hasError('companyName'))  {
+            <small class="text-red-500">{{getErrorMsg('companyName')}}</small>
+          }
+        </div>
+        <div>
+          <p-floatlabel variant="on">
+            <input pInputText id="companyCode" name="companyCode" autocomplete="off" [(ngModel)]="registerTenantRequest.companyCode" />
+            <label for="on_label">Company code</label>
+          </p-floatlabel>
+          @if (hasError('companyCode'))  {
+            <small class="text-red-500">{{getErrorMsg('companyCode')}}</small>
+          }
+        </div>
+        <div>
+          <p-floatlabel variant="on">
+            <input pInputText id="email" name="email" autocomplete="off" [(ngModel)]="registerTenantRequest.email" />
+            <label for="on_label">Email</label>
+          </p-floatlabel>
+          @if (hasError('email'))  {
+            <small class="text-red-500">{{getErrorMsg('email')}}</small>
+          }
+        </div>
+      </div>
+      <p-divider layout="vertical" />
+      <div  class="flex flex-column gap-2">
+        <h1>Admin infos</h1>
+        <div>
+          <p-floatlabel variant="on">
+            <input pInputText id="adminFullName" name="adminFullName" [(ngModel)]="registerTenantRequest.adminFullName" autocomplete="off" />
+            <label for="on_label">Full name</label>
+          </p-floatlabel>
+          @if (hasError('adminFullName'))  {
+            <small class="text-red-500">{{getErrorMsg('adminFullName')}}</small>
+          }
+        </div>
+        <div>
+          <p-floatlabel variant="on">
+            <input pInputText id="adminUsername" name="adminUsername" [(ngModel)]="registerTenantRequest.adminUsername" autocomplete="off" />
+            <label for="on_label">Username</label>
+          </p-floatlabel>
+          @if (hasError('adminUsername'))  {
+            <small class="text-red-500">{{getErrorMsg('adminUsername')}}</small>
+          }
+        </div>
+        <div>
+          <p-floatlabel variant="on">
+            <input pInputText id="adminEmail" name="adminEmail" [(ngModel)]="registerTenantRequest.adminEmail" autocomplete="off" />
+            <label for="on_label">Admin email</label>
+          </p-floatlabel>
+          @if (hasError('adminEmail'))  {
+            <small class="text-red-500">{{getErrorMsg('adminEmail')}}</small>
+          }
+        </div>
+        <div>
+          <p-floatlabel variant="on">
+            <input type="password" pInputText id="adminPassword" name="adminPassword" [(ngModel)]="registerTenantRequest.adminPassword" autocomplete="off" />
+            <label for="on_label">Password</label>
+          </p-floatlabel>
+          @if (hasError('adminPassword'))  {
+            <small class="text-red-500">{{getErrorMsg('adminPassword')}}</small>
+          }
+        </div>
+      </div>
+    </div>
+    <div>
+      <p-button label="Register"  (onClick)="register()" />
+    </div>
+    <div>
+      <p-button label="Login"  variant="text" severity="info" (onClick)="navigateToLogin()" />
+    </div>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<p-toast position="top-right" />
+<div class="flex justify-content-center align-items-center">
+  <div class="flex flex-column gap-3">
+    <h1>Login</h1>
+    <div>
+      <p-floatlabel variant="on">
+        <input pInputText id="username" name="username" [(ngModel)]="loginRequest.username" autocomplete="off" />
+        <label for="on_label">Username</label>
+      </p-floatlabel>
+      @if (hasError('username'))  {
+        <small class="text-red-500">{{getErrorMsg('username')}}</small>
+      }
+    </div>
+    <div>
+      <p-floatlabel variant="on">
+        <input pInputText type="password"  id="password" name="password" autocomplete="off" [(ngModel)]="loginRequest.password" />
+        <label for="on_label">Password</label>
+      </p-floatlabel>
+      @if (hasError('password'))  {
+        <small class="text-red-500">{{getErrorMsg('password')}}</small>
+      }
+    </div>
+    <div>
+      <p-button label="Login" (onClick)="login()" />
+    </div>
+    <div>
+      <p-button label="Register" variant="text" severity="info" (onClick)="navigateToRegister()" />
+    </div>
+  </div>
+</div>

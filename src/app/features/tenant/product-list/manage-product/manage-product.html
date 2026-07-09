@@ -1,0 +1,74 @@
+<div>
+  <h1>Manage Product</h1>
+  <!--
+    Direction colonne (verticale)
+    gap entre les champs
+  -->
+  <div class="flex flex-column gap-3">
+
+    <div>
+      <p-select [options]="categories()" [(ngModel)]="selectedCategory" optionLabel="name" placeholder="Select a category" />
+    </div>
+
+    <!-- Champ Name -->
+    <div>
+      <p-floatlabel variant="on">
+        <input pInputText id="name" name="name" [(ngModel)]="productRequest().name" autocomplete="off" />
+        <label for="on_label">Product Name</label>
+      </p-floatlabel>
+      @if (hasError('name'))  {
+        <small class="text-red-500">{{getErrorMsg('name')}}</small>
+      }
+    </div>
+    <!-- Champ Reference -->
+    <div>
+      <p-floatlabel variant="on">
+        <input pInputText id="reference" name="reference" [(ngModel)]="productRequest().reference" autocomplete="off" />
+        <label for="on_label">Reference</label>
+      </p-floatlabel>
+      @if (hasError('reference'))  {
+        <small class="text-red-500">{{getErrorMsg('reference')}}</small>
+      }
+    </div>
+    <!-- Champ Description -->
+    <div>
+      <p-floatlabel variant="on">
+        <input pInputText id="description" name="description" [(ngModel)]="productRequest().description" autocomplete="off" />
+        <label for="on_label">Description</label>
+      </p-floatlabel>
+      @if (hasError('description'))  {
+        <small class="text-red-500">{{getErrorMsg('description')}}</small>
+      }
+    </div>
+    <!-- Champ Price -->
+    <div>
+      <p-floatlabel variant="on">
+        <input pInputText id="price" name="price" [(ngModel)]="productRequest().price" autocomplete="off" />
+        <label for="on_label">Price</label>
+      </p-floatlabel>
+      @if (hasError('price'))  {
+        <small class="text-red-500">{{getErrorMsg('price')}}</small>
+      }
+    </div>
+    <!-- Champ AlertThreshold -->
+    <div>
+      <p-floatlabel variant="on">
+        <input pInputText id="alertThreshold" name="alertThreshold" [(ngModel)]="productRequest().alertThreshold" autocomplete="off" />
+        <label for="on_label">Alert threshold</label>
+      </p-floatlabel>
+      @if (hasError('alertThreshold'))  {
+        <small class="text-red-500">{{getErrorMsg('alertThreshold')}}</small>
+      }
+    </div>
+
+    <div  class="flex gap-3">
+      <div>
+        <p-button label="Save" (onClick)="saveProduct()" />
+      </div>
+      <div>
+        <p-button label="Cancel" variant="text" severity="info" (onClick)="backToProducts()" />
+      </div>
+    </div>
+  </div>
+
+</div>
