@@ -1,84 +1,136 @@
 <p-toast position="top-right" />
-<div class="flex justify-content-center align-items-center">
-  <div class="flex flex-column gap-3">
-    <h1>Subscribe for an account</h1>
-    <div  class="flex gap-3">
-      <div class="flex flex-column gap-2">
-        <h1>Company infos</h1>
-        <div>
-          <p-floatlabel variant="on">
-            <input pInputText id="companyName" name="companyName" [(ngModel)]="registerTenantRequest.companyName" autocomplete="off" />
-            <label for="on_label">Company name</label>
-          </p-floatlabel>
-          @if (hasError('companyName'))  {
-            <small class="text-red-500">{{getErrorMsg('companyName')}}</small>
-          }
+<div class="auth-page">
+  <a href="/" class="auth-back-link" title="Back to home">
+    <span class="auth-back-link__icon"><i class="pi pi-box"></i></span>
+    <span class="auth-back-link__text">StockPro</span>
+  </a>
+
+  <div class="auth-page__center flex justify-content-center align-items-center">
+    <div class="auth-card auth-card--wide">
+      <div class="auth-card__header">
+        <span class="auth-card__icon"><i class="pi pi-box"></i></span>
+        <h1 class="auth-card__title">Create your workspace</h1>
+        <p class="auth-card__subtitle">Set up your company and admin account to get started</p>
+      </div>
+
+      <div class="auth-card__form">
+        <div class="flex flex-column md:flex-row gap-5">
+          <div class="flex-1 flex flex-column gap-4">
+            <div class="form-section__heading">
+              <i class="pi pi-building"></i>
+              <h2>Company infos</h2>
+            </div>
+
+            <div class="field">
+              <div class="field-control">
+                <span class="field-control__icon"><i class="pi pi-building"></i></span>
+                <p-floatlabel variant="on" class="field-control__label">
+                  <input pInputText id="companyName" name="companyName" [(ngModel)]="registerTenantRequest.companyName" autocomplete="off" class="w-full" />
+                  <label for="companyName">Company name</label>
+                </p-floatlabel>
+              </div>
+              @if (hasError('companyName'))  {
+                <small class="text-red-500">{{getErrorMsg('companyName')}}</small>
+              }
+            </div>
+
+            <div class="field">
+              <div class="field-control">
+                <span class="field-control__icon"><i class="pi pi-hashtag"></i></span>
+                <p-floatlabel variant="on" class="field-control__label">
+                  <input pInputText id="companyCode" name="companyCode" autocomplete="off" [(ngModel)]="registerTenantRequest.companyCode" class="w-full" />
+                  <label for="companyCode">Company code</label>
+                </p-floatlabel>
+              </div>
+              @if (hasError('companyCode'))  {
+                <small class="text-red-500">{{getErrorMsg('companyCode')}}</small>
+              }
+            </div>
+
+            <div class="field">
+              <div class="field-control">
+                <span class="field-control__icon"><i class="pi pi-envelope"></i></span>
+                <p-floatlabel variant="on" class="field-control__label">
+                  <input pInputText id="email" name="email" autocomplete="off" [(ngModel)]="registerTenantRequest.email" class="w-full" />
+                  <label for="email">Email</label>
+                </p-floatlabel>
+              </div>
+              @if (hasError('email'))  {
+                <small class="text-red-500">{{getErrorMsg('email')}}</small>
+              }
+            </div>
+          </div>
+
+          <p-divider layout="vertical" class="hidden md:flex" />
+          <p-divider layout="horizontal" class="flex md:hidden" />
+
+          <div class="flex-1 flex flex-column gap-4">
+            <div class="form-section__heading">
+              <i class="pi pi-user"></i>
+              <h2>Admin infos</h2>
+            </div>
+
+            <div class="field">
+              <div class="field-control">
+                <span class="field-control__icon"><i class="pi pi-user"></i></span>
+                <p-floatlabel variant="on" class="field-control__label">
+                  <input pInputText id="adminFullName" name="adminFullName" [(ngModel)]="registerTenantRequest.adminFullName" autocomplete="off" class="w-full" />
+                  <label for="adminFullName">Full name</label>
+                </p-floatlabel>
+              </div>
+              @if (hasError('adminFullName'))  {
+                <small class="text-red-500">{{getErrorMsg('adminFullName')}}</small>
+              }
+            </div>
+
+            <div class="field">
+              <div class="field-control">
+                <span class="field-control__icon"><i class="pi pi-at"></i></span>
+                <p-floatlabel variant="on" class="field-control__label">
+                  <input pInputText id="adminUsername" name="adminUsername" [(ngModel)]="registerTenantRequest.adminUsername" autocomplete="off" class="w-full" />
+                  <label for="adminUsername">Username</label>
+                </p-floatlabel>
+              </div>
+              @if (hasError('adminUsername'))  {
+                <small class="text-red-500">{{getErrorMsg('adminUsername')}}</small>
+              }
+            </div>
+
+            <div class="field">
+              <div class="field-control">
+                <span class="field-control__icon"><i class="pi pi-envelope"></i></span>
+                <p-floatlabel variant="on" class="field-control__label">
+                  <input pInputText id="adminEmail" name="adminEmail" [(ngModel)]="registerTenantRequest.adminEmail" autocomplete="off" class="w-full" />
+                  <label for="adminEmail">Admin email</label>
+                </p-floatlabel>
+              </div>
+              @if (hasError('adminEmail'))  {
+                <small class="text-red-500">{{getErrorMsg('adminEmail')}}</small>
+              }
+            </div>
+
+            <div class="field">
+              <div class="field-control">
+                <span class="field-control__icon"><i class="pi pi-lock"></i></span>
+                <p-floatlabel variant="on" class="field-control__label">
+                  <input type="password" pInputText id="adminPassword" name="adminPassword" [(ngModel)]="registerTenantRequest.adminPassword" autocomplete="off" class="w-full" />
+                  <label for="adminPassword">Password</label>
+                </p-floatlabel>
+              </div>
+              @if (hasError('adminPassword'))  {
+                <small class="text-red-500">{{getErrorMsg('adminPassword')}}</small>
+              }
+            </div>
+          </div>
         </div>
-        <div>
-          <p-floatlabel variant="on">
-            <input pInputText id="companyCode" name="companyCode" autocomplete="off" [(ngModel)]="registerTenantRequest.companyCode" />
-            <label for="on_label">Company code</label>
-          </p-floatlabel>
-          @if (hasError('companyCode'))  {
-            <small class="text-red-500">{{getErrorMsg('companyCode')}}</small>
-          }
-        </div>
-        <div>
-          <p-floatlabel variant="on">
-            <input pInputText id="email" name="email" autocomplete="off" [(ngModel)]="registerTenantRequest.email" />
-            <label for="on_label">Email</label>
-          </p-floatlabel>
-          @if (hasError('email'))  {
-            <small class="text-red-500">{{getErrorMsg('email')}}</small>
-          }
+
+        <p-button label="Register" icon="pi pi-check" class="w-full mt-5" (onClick)="register()" />
+
+        <div class="auth-card__footer">
+          <span class="auth-card__footer-text">Already have an account?</span>
+          <p-button label="Login" variant="text" severity="info" (onClick)="navigateToLogin()" />
         </div>
       </div>
-      <p-divider layout="vertical" />
-      <div  class="flex flex-column gap-2">
-        <h1>Admin infos</h1>
-        <div>
-          <p-floatlabel variant="on">
-            <input pInputText id="adminFullName" name="adminFullName" [(ngModel)]="registerTenantRequest.adminFullName" autocomplete="off" />
-            <label for="on_label">Full name</label>
-          </p-floatlabel>
-          @if (hasError('adminFullName'))  {
-            <small class="text-red-500">{{getErrorMsg('adminFullName')}}</small>
-          }
-        </div>
-        <div>
-          <p-floatlabel variant="on">
-            <input pInputText id="adminUsername" name="adminUsername" [(ngModel)]="registerTenantRequest.adminUsername" autocomplete="off" />
-            <label for="on_label">Username</label>
-          </p-floatlabel>
-          @if (hasError('adminUsername'))  {
-            <small class="text-red-500">{{getErrorMsg('adminUsername')}}</small>
-          }
-        </div>
-        <div>
-          <p-floatlabel variant="on">
-            <input pInputText id="adminEmail" name="adminEmail" [(ngModel)]="registerTenantRequest.adminEmail" autocomplete="off" />
-            <label for="on_label">Admin email</label>
-          </p-floatlabel>
-          @if (hasError('adminEmail'))  {
-            <small class="text-red-500">{{getErrorMsg('adminEmail')}}</small>
-          }
-        </div>
-        <div>
-          <p-floatlabel variant="on">
-            <input type="password" pInputText id="adminPassword" name="adminPassword" [(ngModel)]="registerTenantRequest.adminPassword" autocomplete="off" />
-            <label for="on_label">Password</label>
-          </p-floatlabel>
-          @if (hasError('adminPassword'))  {
-            <small class="text-red-500">{{getErrorMsg('adminPassword')}}</small>
-          }
-        </div>
-      </div>
-    </div>
-    <div>
-      <p-button label="Register"  (onClick)="register()" />
-    </div>
-    <div>
-      <p-button label="Login"  variant="text" severity="info" (onClick)="navigateToLogin()" />
     </div>
   </div>
 </div>

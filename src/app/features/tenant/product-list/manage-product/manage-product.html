@@ -1,74 +1,109 @@
-<div>
-  <h1>Manage Product</h1>
-  <!--
-    Direction colonne (verticale)
-    gap entre les champs
-  -->
-  <div class="flex flex-column gap-3">
-
-    <div>
-      <p-select [options]="categories()" [(ngModel)]="selectedCategory" optionLabel="name" placeholder="Select a category" />
-    </div>
-
-    <!-- Champ Name -->
-    <div>
-      <p-floatlabel variant="on">
-        <input pInputText id="name" name="name" [(ngModel)]="productRequest().name" autocomplete="off" />
-        <label for="on_label">Product Name</label>
-      </p-floatlabel>
-      @if (hasError('name'))  {
-        <small class="text-red-500">{{getErrorMsg('name')}}</small>
-      }
-    </div>
-    <!-- Champ Reference -->
-    <div>
-      <p-floatlabel variant="on">
-        <input pInputText id="reference" name="reference" [(ngModel)]="productRequest().reference" autocomplete="off" />
-        <label for="on_label">Reference</label>
-      </p-floatlabel>
-      @if (hasError('reference'))  {
-        <small class="text-red-500">{{getErrorMsg('reference')}}</small>
-      }
-    </div>
-    <!-- Champ Description -->
-    <div>
-      <p-floatlabel variant="on">
-        <input pInputText id="description" name="description" [(ngModel)]="productRequest().description" autocomplete="off" />
-        <label for="on_label">Description</label>
-      </p-floatlabel>
-      @if (hasError('description'))  {
-        <small class="text-red-500">{{getErrorMsg('description')}}</small>
-      }
-    </div>
-    <!-- Champ Price -->
-    <div>
-      <p-floatlabel variant="on">
-        <input pInputText id="price" name="price" [(ngModel)]="productRequest().price" autocomplete="off" />
-        <label for="on_label">Price</label>
-      </p-floatlabel>
-      @if (hasError('price'))  {
-        <small class="text-red-500">{{getErrorMsg('price')}}</small>
-      }
-    </div>
-    <!-- Champ AlertThreshold -->
-    <div>
-      <p-floatlabel variant="on">
-        <input pInputText id="alertThreshold" name="alertThreshold" [(ngModel)]="productRequest().alertThreshold" autocomplete="off" />
-        <label for="on_label">Alert threshold</label>
-      </p-floatlabel>
-      @if (hasError('alertThreshold'))  {
-        <small class="text-red-500">{{getErrorMsg('alertThreshold')}}</small>
-      }
-    </div>
-
-    <div  class="flex gap-3">
+<div class="form-page">
+  <div class="form-card form-card--wide">
+    <div class="form-card__header">
+      <span class="form-card__icon"><i class="pi pi-box"></i></span>
       <div>
-        <p-button label="Save" (onClick)="saveProduct()" />
+        <h1 class="form-card__title">Manage Product</h1>
+        <p class="form-card__subtitle">Create or update a product in your catalog</p>
       </div>
-      <div>
+    </div>
+
+    <!--
+      Direction colonne (verticale)
+      gap entre les champs
+    -->
+    <div class="flex flex-column gap-4">
+      <div class="field">
+        <label class="field-label"><i class="pi pi-sitemap"></i> Category</label>
+        <p-select [options]="categories()" [(ngModel)]="selectedCategory" optionLabel="name" placeholder="Select a category" class="w-full" />
+      </div>
+
+      <div class="grid">
+        <!-- Champ Name -->
+        <div class="col-12 md:col-6">
+          <div class="field">
+            <div class="field-control">
+              <span class="field-control__icon"><i class="pi pi-box"></i></span>
+              <p-floatlabel variant="on" class="field-control__label">
+                <input pInputText id="name" name="name" [(ngModel)]="productRequest().name" autocomplete="off" class="w-full" />
+                <label for="name">Product Name</label>
+              </p-floatlabel>
+            </div>
+            @if (hasError('name'))  {
+              <small class="text-red-500">{{getErrorMsg('name')}}</small>
+            }
+          </div>
+        </div>
+
+        <!-- Champ Reference -->
+        <div class="col-12 md:col-6">
+          <div class="field">
+            <div class="field-control">
+              <span class="field-control__icon"><i class="pi pi-hashtag"></i></span>
+              <p-floatlabel variant="on" class="field-control__label">
+                <input pInputText id="reference" name="reference" [(ngModel)]="productRequest().reference" autocomplete="off" class="w-full" />
+                <label for="reference">Reference</label>
+              </p-floatlabel>
+            </div>
+            @if (hasError('reference'))  {
+              <small class="text-red-500">{{getErrorMsg('reference')}}</small>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Champ Description -->
+      <div class="field">
+        <div class="field-control">
+          <span class="field-control__icon"><i class="pi pi-align-left"></i></span>
+          <p-floatlabel variant="on" class="field-control__label">
+            <input pInputText id="description" name="description" [(ngModel)]="productRequest().description" autocomplete="off" class="w-full" />
+            <label for="description">Description</label>
+          </p-floatlabel>
+        </div>
+        @if (hasError('description'))  {
+          <small class="text-red-500">{{getErrorMsg('description')}}</small>
+        }
+      </div>
+
+      <div class="grid">
+        <!-- Champ Price -->
+        <div class="col-12 md:col-6">
+          <div class="field">
+            <div class="field-control">
+              <span class="field-control__icon"><i class="pi pi-dollar"></i></span>
+              <p-floatlabel variant="on" class="field-control__label">
+                <input pInputText id="price" name="price" [(ngModel)]="productRequest().price" autocomplete="off" class="w-full" />
+                <label for="price">Price</label>
+              </p-floatlabel>
+            </div>
+            @if (hasError('price'))  {
+              <small class="text-red-500">{{getErrorMsg('price')}}</small>
+            }
+          </div>
+        </div>
+
+        <!-- Champ AlertThreshold -->
+        <div class="col-12 md:col-6">
+          <div class="field">
+            <div class="field-control">
+              <span class="field-control__icon"><i class="pi pi-exclamation-triangle"></i></span>
+              <p-floatlabel variant="on" class="field-control__label">
+                <input pInputText id="alertThreshold" name="alertThreshold" [(ngModel)]="productRequest().alertThreshold" autocomplete="off" class="w-full" />
+                <label for="alertThreshold">Alert threshold</label>
+              </p-floatlabel>
+            </div>
+            @if (hasError('alertThreshold'))  {
+              <small class="text-red-500">{{getErrorMsg('alertThreshold')}}</small>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card__actions">
+        <p-button label="Save" icon="pi pi-check" (onClick)="saveProduct()" />
         <p-button label="Cancel" variant="text" severity="info" (onClick)="backToProducts()" />
       </div>
     </div>
   </div>
-
 </div>

@@ -1,0 +1,153 @@
+:host {
+  display: block;
+}
+
+.stock-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.list-page__header {
+  margin-bottom: 1.5rem;
+}
+
+.list-page__title {
+  margin: 0 0 0.3rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #1e1b4b;
+}
+
+.list-page__subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.stock-panel {
+  flex: 1;
+  min-width: 0;
+}
+
+.list-card {
+  background: #fff;
+  border-radius: 1rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 15px 35px -22px rgba(30, 27, 75, 0.3);
+  overflow: hidden;
+}
+
+.list-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid #e5e7eb;
+  font-weight: 700;
+  color: #1e1b4b;
+  font-size: 0.95rem;
+
+  i {
+    color: #4338ca;
+  }
+}
+
+.list-card__header--between {
+  justify-content: space-between;
+}
+
+.list-row--selected {
+  background: rgba(79, 70, 229, 0.08) !important;
+}
+
+// ---------- Movement type badge ----------
+
+.mvt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.mvt-badge--in {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.mvt-badge--out {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+// ---------- Action icons ----------
+
+.action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 0.65rem;
+  font-size: 0.95rem;
+  transition: transform 0.15s ease, background 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.action-icon--edit {
+  background: #e0e7ff;
+  color: #4338ca !important;
+}
+
+// ---------- Empty state ----------
+
+.panel-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  color: #64748b;
+  background: #fff;
+  border-radius: 1rem;
+  border: 1px solid #e5e7eb;
+
+  i {
+    font-size: 2rem;
+    color: #a5b4fc;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1e1b4b;
+  }
+}
+
+// ---------- Dialog form rows ----------
+
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.field-row__label {
+  width: 6rem;
+  flex: 0 0 auto;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #334155;
+}

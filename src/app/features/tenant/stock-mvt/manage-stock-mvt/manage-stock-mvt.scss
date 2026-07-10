@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  min-height: 60vh;
+}
+
+.stub-page {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.stub-card {
+  max-width: 420px;
+  text-align: center;
+  padding: 2.5rem 2rem;
+  background: #fff;
+  border-radius: 1.1rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 15px 35px -22px rgba(30, 27, 75, 0.3);
+}
+
+.stub-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #6366f1, #4338ca);
+  color: #fff;
+  font-size: 1.3rem;
+  margin-bottom: 1.1rem;
+  box-shadow: 0 10px 20px -8px rgba(67, 56, 202, 0.55);
+}
+
+.stub-card h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #1e1b4b;
+}
+
+.stub-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #64748b;
+}

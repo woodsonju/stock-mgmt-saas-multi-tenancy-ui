@@ -1,24 +1,33 @@
-<div>
+<div class="stock-page">
   <!-- Toast de notification (succès/erreur) affiché en haut à droite -->
   <p-toast position="top-right" />
-  <div class="flex gap-3">
+
+  <div class="list-page__header">
+    <div>
+      <h1 class="list-page__title">Stock Movements</h1>
+      <p class="list-page__subtitle">Select a product to view and manage its stock movements</p>
+    </div>
+  </div>
+
+  <div class="flex flex-column lg:flex-row gap-4">
     <!-- ════════════════════════════════════════ -->
     <!-- PANNEAU GAUCHE — Liste des produits      -->
     <!-- ════════════════════════════════════════ -->
-    <div>
+    <div class="stock-panel">
       @if(products() && products().length > 0) {
-        <div>
-          <h1>Product List</h1>
-          <p-table [value]="products()" [tableStyle]="{ 'min-width': '50rem' }">
+        <div class="list-card">
+          <div class="list-card__header">
+            <i class="pi pi-box"></i>
+            <span>Products</span>
+          </div>
+          <p-table [value]="products()" [tableStyle]="{ 'min-width': '40rem' }" [rowHover]="true" [stripedRows]="true">
             <ng-template #header>
               <tr>
                 <th>Name</th>
-                <th>Description</th>
                 <th>Reference</th>
                 <th>Available quantity</th>
                 <th>Category</th>
                 <th>Price</th>
-                <th>Alert threshold</th>
               </tr>
             </ng-template>
             <ng-template #body let-product>
@@ -27,21 +36,21 @@
                 Pour chaque ligne (tr) on va ajouter un click
               -->
               <!-- On passe l'OBJET complet (pas product.id !) -->
-              <tr class="cursor-pointer" (click)="loadStockMvtsByProductId(product)">
-
-                <td>{{ product.name }}</td>
-                <td>{{ product.description }}</td>
+              <tr class="cursor-pointer"
+                  [class.list-row--selected]="selectedProduct?.id === product.id"
+                  (click)="loadStockMvtsByProductId(product)">
+                <td class="font-medium">{{ product.name }}</td>
                 <td>{{ product.reference }}</td>
                 <td>{{ product.availableQuantity }}</td>
                 <td>{{ product.categoryName }}</td>
                 <td>{{ product.price }}</td>
-                <td>{{ product.alertThreshold }}</td>
               </tr>
             </ng-template>
           </p-table>
         </div>
       }@else {
         <div class="panel-empty">
+          <i class="pi pi-box"></i>
           <h1>No products found</h1>
         </div>
       }
@@ -50,35 +59,40 @@
     <!-- ══════════════════════════════════════════════════ -->
     <!-- PANNEAU DROIT — Mouvements du produit sélectionné -->
     <!-- ══════════════════════════════════════════════════ -->
-    <div>
+    <div class="stock-panel">
       @if(stockMvts() && stockMvts().length > 0) {
-        <div>
-          <h1>Stock Movement</h1>
-          <!-- Bouton pour ouvrir le dialog de création -->
-          <!-- → addStockMvt() remet selectedStockMvtId à null
-                 et vide le formulaire avant d'ouvrir le dialog -->
-          <div class="flex justify-content-end">
-            <p-button label="Add Mvt" icon="pi pi-plus" (onClick)="addStockMvt()" />
+        <div class="list-card">
+          <div class="list-card__header list-card__header--between">
+            <span><i class="pi pi-chart-bar"></i> Stock Movement</span>
+            <!-- Bouton pour ouvrir le dialog de création -->
+            <!-- → addStockMvt() remet selectedStockMvtId à null
+                   et vide le formulaire avant d'ouvrir le dialog -->
+            <p-button label="Add Mvt" icon="pi pi-plus" size="small" (onClick)="addStockMvt()" />
           </div>
           <!-- Tableau des mouvements de stock -->
-          <p-table [value]="stockMvts()" [tableStyle]="{ 'min-width': '50rem' }">
+          <p-table [value]="stockMvts()" [tableStyle]="{ 'min-width': '30rem' }" [rowHover]="true" [stripedRows]="true">
             <ng-template #header>
               <tr>
                 <th>Type</th>
                 <th>Date</th>
                 <th>Quantity</th>
                 <th>Comment</th>
-                <th>
-                  <i class="pi pi-spin pi-cog" style="font-size: 2rem"></i>
-                </th>
+                <th class="text-center">Actions</th>
               </tr>
             </ng-template>
             <!-- Corps — let-stockMvt = l'objet mouvement courant -->
             <ng-template #body let-stockMvt>
               <tr>
-                <td>{{ stockMvt.typeMvt }}</td>
+                <td>
+                  <span class="mvt-badge" [class]="'mvt-badge--' + (stockMvt.typeMvt || '').toLowerCase()">
+                    <i class="pi"
+                       [class.pi-arrow-down]="stockMvt.typeMvt === 'IN'"
+                       [class.pi-arrow-up]="stockMvt.typeMvt !== 'IN'"></i>
+                    {{ stockMvt.typeMvt }}
+                  </span>
+                </td>
                 <td>{{ stockMvt.dateMvt }}</td>
-                <td>{{ stockMvt.quantity }}</td>
+                <td class="font-medium">{{ stockMvt.quantity }}</td>
                 <td>{{ stockMvt.comment }}</td>
                 <td>
                   <div class="flex justify-content-center gap-2">
@@ -88,8 +102,7 @@
                          → pré-remplit le formulaire
                          → ouvre le dialog en mode ÉDITION -->
                     <i (click)="modifyStockMvt(stockMvt)"
-                       class="pi pi-file-edit cursor-pointer"
-                       style="color: blue"
+                       class="action-icon action-icon--edit pi pi-file-edit cursor-pointer"
                        pTooltip="Update Stock Movement">
                     </i>
                   </div>
@@ -99,17 +112,15 @@
           </p-table>
         </div>
       }@else {
-        <div>
+        <div class="panel-empty">
+          <i class="pi pi-chart-bar"></i>
           <h1>No Stock mouvements found for the selected product</h1>
-          <div class="flex justify-content-centers">
-            <p-button label="Add your stock" icon="pi pi-plus" (onClick)="addStockMvt()" />
-          </div>
+          <p-button label="Add your stock" icon="pi pi-plus" (onClick)="addStockMvt()" />
         </div>
       }
     </div>
   </div>
 </div>
-
 
 <!-- Add / Edit Dialog -->
 <!-- ════════════════════════════════════════════════════════ -->
@@ -118,34 +129,35 @@
 <!-- [(visible)] = binding bidirectionnel :
      → true = dialog ouvert
      → false = dialog fermé (via bouton Cancel ou X) -->
-  <p-dialog
-    [(visible)]="visible"
-    [modal]="true"
-    [header]="'Stock Movement - ' +  selectedProduct?.name"
-    [style]="{ width: '25rem' }">
-    <span class="p-text-secondary block mb-8">Update your product stock</span>
-    <!-- Champ QUANTITY -->
-    <!-- [(ngModel)] = bidirectionnel :
-         → Affiche stockMvtRequest.quantity dans l'input
-         → Met à jour stockMvtRequest.quantity quand l'user tape -->
-    <div class="flex items-center gap-4 mb-4">
-      <label  for="quantity" class="font-semibold w-24">Quantity</label>
-      <input pInputText id="quantity" class="flex-auto" autocomplete="off" [(ngModel)]="stockMvtRequest.quantity" placeholder="Enter a quantity"/>
-    </div>
-    <!-- Champ COMMENT -->
-    <!-- [(ngModel)] lié à stockMvtRequest.comment -->
-    <div class="flex items-center gap-4 mb-4">
-      <label for="comment" class="font-semibold w-24">Comment</label>
-      <input pInputText id="comment" class="flex-auto" autocomplete="off" placeholder="Enter a comment" [(ngModel)]="stockMvtRequest.comment"/>
-    </div>
-    <div class="flex items-center gap-4 mb-8">
-      <label for="typeMvt" class="font-semibold w-24">Movement Type</label>
-      <p-select [options]="typeMvt" [(ngModel)]="selectedTypeMvt" placeholder="Select a mouvement type" />
-    </div>
-    <div class="flex justify-content-end gap-2">
-      <!-- Cancel : ferme le dialog sans sauvegarder -->
-      <!-- visible = false → p-dialog se ferme via [(visible)] -->
-      <p-button severity="secondary" (click)="visible = false" label="Cancel"/>
-      <p-button label="Save" (click)="saveStockMvt()"/>
-    </div>
-  </p-dialog>
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [header]="'Stock Movement - ' +  selectedProduct?.name"
+  [style]="{ width: '26rem' }"
+  styleClass="stock-dialog">
+  <span class="p-text-secondary block mb-4">Update your product stock</span>
+  <!-- Champ QUANTITY -->
+  <!-- [(ngModel)] = bidirectionnel :
+       → Affiche stockMvtRequest.quantity dans l'input
+       → Met à jour stockMvtRequest.quantity quand l'user tape -->
+  <div class="field-row">
+    <label for="quantity" class="field-row__label">Quantity</label>
+    <input pInputText id="quantity" class="flex-auto" autocomplete="off" [(ngModel)]="stockMvtRequest.quantity" placeholder="Enter a quantity"/>
+  </div>
+  <!-- Champ COMMENT -->
+  <!-- [(ngModel)] lié à stockMvtRequest.comment -->
+  <div class="field-row">
+    <label for="comment" class="field-row__label">Comment</label>
+    <input pInputText id="comment" class="flex-auto" autocomplete="off" placeholder="Enter a comment" [(ngModel)]="stockMvtRequest.comment"/>
+  </div>
+  <div class="field-row">
+    <label for="typeMvt" class="field-row__label">Movement Type</label>
+    <p-select [options]="typeMvt" [(ngModel)]="selectedTypeMvt" placeholder="Select a mouvement type" class="flex-auto" />
+  </div>
+  <div class="flex justify-content-end gap-2 mt-4">
+    <!-- Cancel : ferme le dialog sans sauvegarder -->
+    <!-- visible = false → p-dialog se ferme via [(visible)] -->
+    <p-button severity="secondary" variant="outlined" (click)="visible = false" label="Cancel"/>
+    <p-button icon="pi pi-check" label="Save" (click)="saveStockMvt()"/>
+  </div>
+</p-dialog>

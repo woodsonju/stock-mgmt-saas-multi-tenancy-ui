@@ -2,4 +2,20 @@
 @use 'primeicons/primeicons.css';
 @use 'primeflex/primeflex.css';
 
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+}
 

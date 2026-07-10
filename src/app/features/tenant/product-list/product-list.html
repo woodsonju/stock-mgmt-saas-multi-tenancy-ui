@@ -1,59 +1,67 @@
-
 <p-toast position="top-right" />
 
 @if(products() && products().length > 0) {
-  <div>
-    <h1>Product List</h1>
-    <div class="flex justify-content-end">
+  <div class="list-page">
+    <div class="list-page__header">
+      <div>
+        <h1 class="list-page__title">Products</h1>
+        <p class="list-page__subtitle">Track pricing, quantities and alert thresholds</p>
+      </div>
       <p-button label="Add product" icon="pi pi-plus" (onClick)="addProduct()" />
     </div>
-    <p-table [value]="products()" [tableStyle]="{ 'min-width': '50rem' }">
-      <ng-template #header>
-        <tr>
-          <th>Name</th>
-          <th>Description</th>
-          <th>Reference</th>
-          <th>Available quantity</th>
-          <th>Category</th>
-          <th>Price</th>
-          <th>Alert threshold</th>
-          <th>
-            <i class="pi pi-spin pi-cog" style="font-size: 2rem"></i>
-          </th>
-        </tr>
-      </ng-template>
-      <ng-template #body let-product>
-        <tr>
-          <td>{{ product.name }}</td>
-          <td>{{ product.description }}</td>
-          <td>{{ product.reference }}</td>
-          <td>{{ product.availableQuantity }}</td>
-          <td>{{ product.categoryName }}</td>
-          <td>{{ product.price }}</td>
-          <td>{{ product.alertThreshold }}</td>
-          <td>
-            <div class="flex justify-content-center gap-2">
-              <i (click)="updateProduct(product.id)"
-                 class="pi pi-file-edit cursor-pointer"
-                 style="color: blue"
-                 pTooltip="Update product">
-              </i>
-              <i (click)="deleteProduct(product.id)"
-                 class="pi pi-trash cursor-pointer"
-                 style="color: red"
-                 pTooltip="Delete product">
-              </i>
-            </div>
-          </td>
-        </tr>
-      </ng-template>
-    </p-table>
+
+    <div class="list-card">
+      <p-table [value]="products()" [tableStyle]="{ 'min-width': '50rem' }" [rowHover]="true" [stripedRows]="true">
+        <ng-template #header>
+          <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Reference</th>
+            <th>Available quantity</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Alert threshold</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-product>
+          <tr>
+            <td class="font-medium">{{ product.name }}</td>
+            <td>{{ product.description }}</td>
+            <td>{{ product.reference }}</td>
+            <td>
+              <span class="qty-badge" [class.qty-badge--low]="product.availableQuantity <= product.alertThreshold">
+                @if (product.availableQuantity <= product.alertThreshold) {
+                  <i class="pi pi-exclamation-triangle"></i>
+                }
+                {{ product.availableQuantity }}
+              </span>
+            </td>
+            <td>{{ product.categoryName }}</td>
+            <td class="font-medium">{{ product.price }}</td>
+            <td>{{ product.alertThreshold }}</td>
+            <td>
+              <div class="flex justify-content-center gap-2">
+                <i (click)="updateProduct(product.id)"
+                   class="action-icon action-icon--edit pi pi-file-edit cursor-pointer"
+                   pTooltip="Update product">
+                </i>
+                <i (click)="deleteProduct(product.id)"
+                   class="action-icon action-icon--delete pi pi-trash cursor-pointer"
+                   pTooltip="Delete product">
+                </i>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
   </div>
 }@else {
-  <div>
+  <div class="list-empty-page">
+    <i class="pi pi-box"></i>
     <h1>No products found</h1>
-    <div class="flex justify-content-centers">
-      <p-button label="Create your first product" icon="pi pi-plus" (onClick)="addProduct()" />
-    </div>
+    <p>Start building your catalog by adding your first product.</p>
+    <p-button label="Create your first product" icon="pi pi-plus" (onClick)="addProduct()" />
   </div>
 }

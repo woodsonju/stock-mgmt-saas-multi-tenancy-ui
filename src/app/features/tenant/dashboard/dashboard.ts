@@ -13,7 +13,7 @@ export class Dashboard {
 
   private readonly roouter = inject(Router);
 
-  private tokenService = inject(TokenService);
+  protected tokenService = inject(TokenService);
 
   protected navigateTo(c: string) {
     if(c === 'product') {

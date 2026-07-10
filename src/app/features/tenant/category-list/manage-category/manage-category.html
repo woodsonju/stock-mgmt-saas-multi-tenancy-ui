@@ -6,41 +6,52 @@
   → Redirection vers CategoryList après succès
 -->
 
-<div>
-  <h1>Manage Category</h1>
-  <!--
-    Direction colonne (verticale)
-    gap entre les champs
-  -->
-  <div class="flex flex-column gap-3">
-    <!-- Champ Name -->
-    <div>
-      <p-floatlabel variant="on">
-        <input pInputText id="name" name="name" [(ngModel)]="categoryRequest().name" autocomplete="off" />
-        <label for="on_label">Category Name</label>
-      </p-floatlabel>
-      @if (hasError('name'))  {
-        <small class="text-red-500">{{getErrorMsg('name')}}</small>
-      }
-    </div>
-    <!-- Champ Description -->
-    <div>
-      <p-floatlabel variant="on">
-        <input pInputText id="description" name="description" [(ngModel)]="categoryRequest().description" autocomplete="off" />
-        <label for="on_label">Description</label>
-      </p-floatlabel>
-      @if (hasError('description'))  {
-        <small class="text-red-500">{{getErrorMsg('description')}}</small>
-      }
-    </div>
-    <div  class="flex gap-3">
+<div class="form-page">
+  <div class="form-card">
+    <div class="form-card__header">
+      <span class="form-card__icon"><i class="pi pi-tag"></i></span>
       <div>
-        <p-button label="Save" (onClick)="saveCategory()" />
+        <h1 class="form-card__title">Manage Category</h1>
+        <p class="form-card__subtitle">Create or update a category for your product catalog</p>
       </div>
-      <div>
+    </div>
+
+    <!--
+      Direction colonne (verticale)
+      gap entre les champs
+    -->
+    <div class="flex flex-column gap-4">
+      <!-- Champ Name -->
+      <div class="field">
+        <div class="field-control">
+          <span class="field-control__icon"><i class="pi pi-tag"></i></span>
+          <p-floatlabel variant="on" class="field-control__label">
+            <input pInputText id="name" name="name" [(ngModel)]="categoryRequest().name" autocomplete="off" class="w-full" />
+            <label for="name">Category Name</label>
+          </p-floatlabel>
+        </div>
+        @if (hasError('name'))  {
+          <small class="text-red-500">{{getErrorMsg('name')}}</small>
+        }
+      </div>
+      <!-- Champ Description -->
+      <div class="field">
+        <div class="field-control">
+          <span class="field-control__icon"><i class="pi pi-align-left"></i></span>
+          <p-floatlabel variant="on" class="field-control__label">
+            <input pInputText id="description" name="description" [(ngModel)]="categoryRequest().description" autocomplete="off" class="w-full" />
+            <label for="description">Description</label>
+          </p-floatlabel>
+        </div>
+        @if (hasError('description'))  {
+          <small class="text-red-500">{{getErrorMsg('description')}}</small>
+        }
+      </div>
+
+      <div class="form-card__actions">
+        <p-button label="Save" icon="pi pi-check" (onClick)="saveCategory()" />
         <p-button label="Cancel" variant="text" severity="info" (onClick)="backToCategories()" />
       </div>
     </div>
   </div>
-
 </div>

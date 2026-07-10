@@ -1,67 +1,269 @@
-<div>
-
-  <!-- Menu principal avec bouton Logout -->
-  <div class="flex justify-content-between align-items-center bg-gray-300">
-    <!--          ↑ justify-content-between :
-                  → Menu à gauche
-                  → Logout à droite
-                  → Séparés par un espace maximum -->
-
-    <!-- Liens de navigation (gauche) -->
-    <div class="flex gap-3 align-items-center">
-      <span>SaaS Stock App Multi Tenant</span>
-      <!-- Boutons de navigation -->
-      <p-button variant="text" severity="info" label="Categories"  (click)="navigateTo('category')"/>
-      <p-button variant="text" severity="info" label="Products"  (click)="navigateTo('product')"/>
-      <p-button variant="text" severity="info" label="Stock" (click)="navigateTo('stock-mvt')"/>
-      <p-button variant="text" severity="info" label="Users" (click)="navigateTo('user-list')"/>
+<div class="dashboard-shell">
+  <!-- ════════════════════════════════════════ -->
+  <!-- SIDEBAR — navigation principale (gauche) -->
+  <!-- ════════════════════════════════════════ -->
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <span class="sidebar__brand-icon"><i class="pi pi-chart-line"></i></span>
+      <span class="sidebar__brand-name">StockPro</span>
     </div>
 
+    <!-- Liens de navigation : mêmes appels navigateTo() que l'ancienne navbar -->
+    <nav class="sidebar__nav">
+      <button
+        type="button"
+        class="sidebar__nav-item sidebar__nav-item--categories"
+        (click)="navigateTo('category')">
+        <i class="pi pi-tag"></i>
+        <span>Categories</span>
+      </button>
+      <button
+        type="button"
+        class="sidebar__nav-item sidebar__nav-item--products"
+        (click)="navigateTo('product')">
+        <i class="pi pi-box"></i>
+        <span>Products</span>
+      </button>
+      <button
+        type="button"
+        class="sidebar__nav-item sidebar__nav-item--stock"
+        (click)="navigateTo('stock-mvt')">
+        <i class="pi pi-chart-bar"></i>
+        <span>Stock</span>
+      </button>
+      <button
+        type="button"
+        class="sidebar__nav-item sidebar__nav-item--users"
+        (click)="navigateTo('user-list')">
+        <i class="pi pi-users"></i>
+        <span>Users</span>
+      </button>
+    </nav>
 
-    <!-- Bouton Logout (droite) -->
-    <div>
-      <p-button label="Logout" severity="danger" (click)="logout()" />
+    <div class="sidebar__spacer"></div>
+
+    <div class="sidebar__divider"></div>
+
+    <!-- Bloc utilisateur -->
+    <div class="sidebar__user">
+      <span class="sidebar__user-avatar"><i class="pi pi-user"></i></span>
+      <div class="sidebar__user-info">
+        @if (tokenService.isPlatformAdmin) {
+          <span class="sidebar__user-name">Platform Admin</span>
+          <span class="sidebar__user-role">Super Administrator</span>
+        } @else if (tokenService.isCompanyAdmin) {
+          <span class="sidebar__user-name">Company Admin</span>
+          <span class="sidebar__user-role">Tenant Manager</span>
+        } @else if (tokenService.isAdministrator) {
+          <span class="sidebar__user-name">Administrator</span>
+          <span class="sidebar__user-role">Tenant workspace</span>
+        } @else if (tokenService.isSalesOperator) {
+          <span class="sidebar__user-name">Sales Operator</span>
+          <span class="sidebar__user-role">Tenant workspace</span>
+        } @else if (tokenService.isUser) {
+          <span class="sidebar__user-name">User</span>
+          <span class="sidebar__user-role">Tenant workspace</span>
+        } @else {
+          <span class="sidebar__user-name">My account</span>
+          <span class="sidebar__user-role">Tenant workspace</span>
+        }
+      </div>
     </div>
+
+    <button type="button" class="sidebar__logout" (click)="logout()">
+      <i class="pi pi-sign-out"></i>
+      <span>Logout</span>
+    </button>
+  </aside>
+
+  <!-- ════════════════════════════════════════ -->
+  <!-- CONTENU PRINCIPAL (droite)               -->
+  <!-- ════════════════════════════════════════ -->
+  <div class="content-area">
+    <!--
+      dashboard-home = aperçu affiché uniquement sur /app (racine).
+      Dès qu'une route enfant est active, elle est injectée juste après
+      <router-outlet /> dans le DOM : la règle CSS
+      ".content-area:has(router-outlet + *)" détecte cette présence
+      et masque automatiquement dashboard-home, sans aucun état TypeScript.
+    -->
+    <div class="dashboard-home">
+      <header class="content-header">
+        <h1 class="content-header__title">Dashboard</h1>
+        <p class="content-header__subtitle">Welcome back! Here's an overview of your inventory.</p>
+      </header>
+
+      <!-- KPI Cards -->
+      <div class="grid kpi-grid">
+        <div class="col-12 sm:col-6 lg:col-3">
+          <div class="kpi-card kpi-card--blue">
+            <span class="kpi-card__icon"><i class="pi pi-tag"></i></span>
+            <div class="kpi-card__body">
+              <span class="kpi-card__value">12</span>
+              <span class="kpi-card__label">Total Categories</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 sm:col-6 lg:col-3">
+          <div class="kpi-card kpi-card--green">
+            <span class="kpi-card__icon"><i class="pi pi-box"></i></span>
+            <div class="kpi-card__body">
+              <span class="kpi-card__value">48</span>
+              <span class="kpi-card__label">Total Products</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 sm:col-6 lg:col-3">
+          <div class="kpi-card kpi-card--orange">
+            <span class="kpi-card__icon"><i class="pi pi-chart-bar"></i></span>
+            <div class="kpi-card__body">
+              <span class="kpi-card__value">850</span>
+              <span class="kpi-card__label">Stock Movements</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 sm:col-6 lg:col-3">
+          <div class="kpi-card kpi-card--purple">
+            <span class="kpi-card__icon"><i class="pi pi-users"></i></span>
+            <div class="kpi-card__body">
+              <span class="kpi-card__value">5</span>
+              <span class="kpi-card__label">Active Users</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick actions — mêmes appels navigateTo() que le menu -->
+      <section class="panel">
+        <h2 class="panel__title">Quick Actions</h2>
+        <div class="quick-actions">
+          <p-button label="Add Product" icon="pi pi-plus" (onClick)="navigateTo('product')" />
+          <p-button label="Manage Categories" icon="pi pi-tag" severity="secondary" variant="outlined" (onClick)="navigateTo('category')" />
+          <p-button label="Record Movement" icon="pi pi-chart-bar" severity="secondary" variant="outlined" (onClick)="navigateTo('stock-mvt')" />
+          <p-button label="Add User" icon="pi pi-users" severity="secondary" variant="outlined" (onClick)="navigateTo('user-list')" />
+        </div>
+      </section>
+
+      <div class="panel-row">
+        <!-- Stock Movement Trend — mini bar chart CSS/HTML, aucune librairie -->
+        <section class="panel panel--chart">
+          <h2 class="panel__title">Stock Movement Trend</h2>
+          <p class="panel__subtitle">Last 6 months — In vs Out</p>
+
+          <div class="bar-chart">
+            <div class="bar-chart__col">
+              <div class="bar-chart__bars">
+                <span class="bar-chart__bar bar-chart__bar--in" style="height: 60%"></span>
+                <span class="bar-chart__bar bar-chart__bar--out" style="height: 35%"></span>
+              </div>
+              <span class="bar-chart__label">Feb</span>
+            </div>
+            <div class="bar-chart__col">
+              <div class="bar-chart__bars">
+                <span class="bar-chart__bar bar-chart__bar--in" style="height: 75%"></span>
+                <span class="bar-chart__bar bar-chart__bar--out" style="height: 45%"></span>
+              </div>
+              <span class="bar-chart__label">Mar</span>
+            </div>
+            <div class="bar-chart__col">
+              <div class="bar-chart__bars">
+                <span class="bar-chart__bar bar-chart__bar--in" style="height: 55%"></span>
+                <span class="bar-chart__bar bar-chart__bar--out" style="height: 65%"></span>
+              </div>
+              <span class="bar-chart__label">Apr</span>
+            </div>
+            <div class="bar-chart__col">
+              <div class="bar-chart__bars">
+                <span class="bar-chart__bar bar-chart__bar--in" style="height: 90%"></span>
+                <span class="bar-chart__bar bar-chart__bar--out" style="height: 50%"></span>
+              </div>
+              <span class="bar-chart__label">May</span>
+            </div>
+            <div class="bar-chart__col">
+              <div class="bar-chart__bars">
+                <span class="bar-chart__bar bar-chart__bar--in" style="height: 70%"></span>
+                <span class="bar-chart__bar bar-chart__bar--out" style="height: 80%"></span>
+              </div>
+              <span class="bar-chart__label">Jun</span>
+            </div>
+            <div class="bar-chart__col">
+              <div class="bar-chart__bars">
+                <span class="bar-chart__bar bar-chart__bar--in" style="height: 100%"></span>
+                <span class="bar-chart__bar bar-chart__bar--out" style="height: 40%"></span>
+              </div>
+              <span class="bar-chart__label">Jul</span>
+            </div>
+          </div>
+
+          <div class="bar-chart__legend">
+            <span class="bar-chart__legend-item"><span class="bar-chart__legend-dot bar-chart__legend-dot--in"></span>Stock In</span>
+            <span class="bar-chart__legend-item"><span class="bar-chart__legend-dot bar-chart__legend-dot--out"></span>Stock Out</span>
+          </div>
+        </section>
+
+        <!-- Top categories -->
+        <section class="panel panel--categories">
+          <h2 class="panel__title">Top Categories</h2>
+          <p class="panel__subtitle">By number of products</p>
+
+          <div class="progress-list">
+            <div class="progress-item">
+              <div class="progress-item__head">
+                <span>Electronics</span>
+                <span>32%</span>
+              </div>
+              <div class="progress-item__track">
+                <div class="progress-item__fill" style="width: 32%"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-item__head">
+                <span>Office Supplies</span>
+                <span>24%</span>
+              </div>
+              <div class="progress-item__track">
+                <div class="progress-item__fill" style="width: 24%"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-item__head">
+                <span>Furniture</span>
+                <span>18%</span>
+              </div>
+              <div class="progress-item__track">
+                <div class="progress-item__fill" style="width: 18%"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-item__head">
+                <span>Packaging</span>
+                <span>15%</span>
+              </div>
+              <div class="progress-item__track">
+                <div class="progress-item__fill" style="width: 15%"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-item__head">
+                <span>Other</span>
+                <span>11%</span>
+              </div>
+              <div class="progress-item__track">
+                <div class="progress-item__fill" style="width: 11%"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Zone où les routes enfants s'affichent -->
+    <router-outlet />
+    <!--  ↑ Les composants enfants s'affichent ici
+        /app/categories  → CategoriesList
+        /app/products    → ProductList
+        /app/stock-mvt   → StockMvt
+        /app/user-list   → UserList
+    -->
   </div>
-
-    <!-- Zone de contenu des pages enfants -->
-    <div class="p-3">
-      <h1>Welcome to the tenant dashboard</h1>
-      <!-- Zone où les routes enfants s'affichent -->
-      <router-outlet />
-      <!--  ↑ Les composants enfants s'affichent ici
-          /app/categories  → CategoriesList
-          /app/products    → ProductList
-          /app/stock-mvt   → StockMvt
-  -->
-    </div>
-
-
 </div>
-
-
-
-
-<!--<div>-->
-<!--  <div class="flex gap-3 align-items-center bg-gray-100 p-3">-->
-<!--    <span>SaaS Stock App - Multi Tenant</span>-->
-<!--    &lt;!&ndash; Boutons de navigation &ndash;&gt;-->
-<!--    <p-button variant="text" severity="info" label="Categories"  (click)="navigateTo('category')"/>-->
-<!--    <p-button variant="text" severity="info" label="Products"  (click)="navigateTo('product')"/>-->
-<!--    <p-button variant="text" severity="info" label="Stock" (click)="navigateTo('stock-mvt')"/>-->
-<!--    <p-button variant="text" severity="info" label="Users" (click)="navigateTo('user-list')"/>-->
-<!--  </div>-->
-
-
-<!--  <div class="p-3">-->
-<!--    &lt;!&ndash; Zone où les routes enfants s'affichent &ndash;&gt;-->
-<!--    <router-outlet />-->
-<!--    &lt;!&ndash;  ↑ Les composants enfants s'affichent ici-->
-<!--        /app/categories  → CategoriesList-->
-<!--        /app/products    → ProductList-->
-<!--        /app/stock-mvt   → StockMvt-->
-<!--&ndash;&gt;-->
-<!--  </div>-->
-<!--</div>-->
-
-

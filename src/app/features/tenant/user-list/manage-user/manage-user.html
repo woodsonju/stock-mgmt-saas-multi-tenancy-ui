@@ -1,75 +1,108 @@
-<div>
-  <h1>Manage User</h1>
-
-  <div class="flex flex-column gap-3">
-
-    <!-- Champ Role -->
-    <div>
-      <p-floatlabel variant="on">
-        <p-select [options]="roles" [(ngModel)]="selectedRole"  placeholder="Select a role" />
-      </p-floatlabel>
-    </div>
-
-    <!-- Champ First Name -->
-    <div>
-      <p-floatlabel variant="on">
-        <input pInputText id="firstname" name="firstname" [(ngModel)]="userRequest().firstName" autocomplete="off" />
-        <label for="on_label">First Name</label>
-      </p-floatlabel>
-      @if (hasError('firstname'))  {
-        <small class="text-red-500">{{getErrorMsg('firstname')}}</small>
-      }
-    </div>
-    <!-- Champ Last Name -->
-    <div>
-      <p-floatlabel variant="on">
-        <input pInputText id="lastname" name="lastname" [(ngModel)]="userRequest().lastName" autocomplete="off" />
-        <label for="on_label">Last Name</label>
-      </p-floatlabel>
-      @if (hasError('lastname'))  {
-        <small class="text-red-500">{{getErrorMsg('lastname')}}</small>
-      }
-    </div>
-    <!-- Champ Email -->
-    <div>
-      <p-floatlabel variant="on">
-        <input pInputText id="email" name="email" [(ngModel)]="userRequest().email" autocomplete="off" />
-        <label for="on_label">Email</label>
-      </p-floatlabel>
-      @if (hasError('email'))  {
-        <small class="text-red-500">{{getErrorMsg('email')}}</small>
-      }
-    </div>
-    <!-- Champ Username -->
-    <div>
-      <p-floatlabel variant="on">
-        <input pInputText id="username" name="username" [(ngModel)]="userRequest().username" autocomplete="off" />
-        <label for="on_label">Username</label>
-      </p-floatlabel>
-      @if (hasError('username'))  {
-        <small class="text-red-500">{{getErrorMsg('username')}}</small>
-      }
-    </div>
-
-    <!-- Champ Password -->
-    <div>
-      <p-floatlabel variant="on">
-        <input pInputText type="password"  id="password" name="password" [(ngModel)]="userRequest().password" autocomplete="off" />
-        <label for="on_label">Password</label>
-      </p-floatlabel>
-      @if (hasError('password'))  {
-        <small class="text-red-500">{{getErrorMsg('password')}}</small>
-      }
-    </div>
-
-    <div  class="flex gap-3">
+<div class="form-page">
+  <div class="form-card form-card--wide">
+    <div class="form-card__header">
+      <span class="form-card__icon"><i class="pi pi-user"></i></span>
       <div>
-        <p-button label="Save" (onClick)="saveUser()" />
+        <h1 class="form-card__title">Manage User</h1>
+        <p class="form-card__subtitle">Create or update a member of your team</p>
       </div>
-      <div>
+    </div>
+
+    <div class="flex flex-column gap-4">
+      <!-- Champ Role -->
+      <div class="field">
+        <label class="field-label"><i class="pi pi-shield"></i> Role</label>
+        <p-floatlabel variant="on">
+          <p-select [options]="roles" [(ngModel)]="selectedRole" placeholder="Select a role" class="w-full" />
+        </p-floatlabel>
+      </div>
+
+      <div class="grid">
+        <!-- Champ First Name -->
+        <div class="col-12 md:col-6">
+          <div class="field">
+            <div class="field-control">
+              <span class="field-control__icon"><i class="pi pi-user"></i></span>
+              <p-floatlabel variant="on" class="field-control__label">
+                <input pInputText id="firstname" name="firstname" [(ngModel)]="userRequest().firstName" autocomplete="off" class="w-full" />
+                <label for="firstname">First Name</label>
+              </p-floatlabel>
+            </div>
+            @if (hasError('firstname'))  {
+              <small class="text-red-500">{{getErrorMsg('firstname')}}</small>
+            }
+          </div>
+        </div>
+
+        <!-- Champ Last Name -->
+        <div class="col-12 md:col-6">
+          <div class="field">
+            <div class="field-control">
+              <span class="field-control__icon"><i class="pi pi-user"></i></span>
+              <p-floatlabel variant="on" class="field-control__label">
+                <input pInputText id="lastname" name="lastname" [(ngModel)]="userRequest().lastName" autocomplete="off" class="w-full" />
+                <label for="lastname">Last Name</label>
+              </p-floatlabel>
+            </div>
+            @if (hasError('lastname'))  {
+              <small class="text-red-500">{{getErrorMsg('lastname')}}</small>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- Champ Email -->
+        <div class="col-12 md:col-6">
+          <div class="field">
+            <div class="field-control">
+              <span class="field-control__icon"><i class="pi pi-envelope"></i></span>
+              <p-floatlabel variant="on" class="field-control__label">
+                <input pInputText id="email" name="email" [(ngModel)]="userRequest().email" autocomplete="off" class="w-full" />
+                <label for="email">Email</label>
+              </p-floatlabel>
+            </div>
+            @if (hasError('email'))  {
+              <small class="text-red-500">{{getErrorMsg('email')}}</small>
+            }
+          </div>
+        </div>
+
+        <!-- Champ Username -->
+        <div class="col-12 md:col-6">
+          <div class="field">
+            <div class="field-control">
+              <span class="field-control__icon"><i class="pi pi-at"></i></span>
+              <p-floatlabel variant="on" class="field-control__label">
+                <input pInputText id="username" name="username" [(ngModel)]="userRequest().username" autocomplete="off" class="w-full" />
+                <label for="username">Username</label>
+              </p-floatlabel>
+            </div>
+            @if (hasError('username'))  {
+              <small class="text-red-500">{{getErrorMsg('username')}}</small>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Champ Password -->
+      <div class="field">
+        <div class="field-control">
+          <span class="field-control__icon"><i class="pi pi-lock"></i></span>
+          <p-floatlabel variant="on" class="field-control__label">
+            <input pInputText type="password"  id="password" name="password" [(ngModel)]="userRequest().password" autocomplete="off" class="w-full" />
+            <label for="password">Password</label>
+          </p-floatlabel>
+        </div>
+        @if (hasError('password'))  {
+          <small class="text-red-500">{{getErrorMsg('password')}}</small>
+        }
+      </div>
+
+      <div class="form-card__actions">
+        <p-button label="Save" icon="pi pi-check" (onClick)="saveUser()" />
         <p-button label="Cancel" variant="text" severity="info" (onClick)="backToUsers()" />
       </div>
     </div>
   </div>
-
 </div>

@@ -1,6 +1,45 @@
-<div>
-  <div class="flex justify-content-start">
-    <p-button label="Login" variant="text" severity="info"  (onClick)="navigateToLogin()" />
-    <p-button label="Create account" (onClick)="navigateToRegister()" />
-  </div>
+<div class="landing">
+  <header class="landing__nav">
+    <div class="landing__brand">
+      <span class="landing__brand-icon"><i class="pi pi-box"></i></span>
+      <span class="landing__brand-name">StockFlow</span>
+    </div>
+    <nav class="landing__nav-actions flex align-items-center gap-2">
+      <p-button label="Login" variant="text" severity="info" (onClick)="navigateToLogin()" />
+      <p-button label="Create account" icon="pi pi-arrow-right" iconPos="right" (onClick)="navigateToRegister()" />
+    </nav>
+  </header>
+
+  <main class="landing__hero">
+    <span class="landing__eyebrow">Multi-tenant stock management</span>
+    <h1 class="landing__title">Run your inventory with clarity and confidence</h1>
+    <p class="landing__subtitle">
+      Track categories, products and stock movements in real time — with role-based access
+      tailored to every team in your company.
+    </p>
+
+    <div class="landing__features grid">
+      <div class="col-12 md:col-4">
+        <div class="feature-card">
+          <span class="feature-card__icon"><i class="pi pi-sitemap"></i></span>
+          <h3>Organized catalog</h3>
+          <p>Structure your products into categories that make sense for your business.</p>
+        </div>
+      </div>
+      <div class="col-12 md:col-4">
+        <div class="feature-card">
+          <span class="feature-card__icon"><i class="pi pi-sync"></i></span>
+          <h3>Live stock movements</h3>
+          <p>Record every stock in and out, and always know exactly what's on hand.</p>
+        </div>
+      </div>
+      <div class="col-12 md:col-4">
+        <div class="feature-card">
+          <span class="feature-card__icon"><i class="pi pi-shield"></i></span>
+          <h3>Secure by tenant</h3>
+          <p>Each company's data stays isolated, with fine-grained, role-based permissions.</p>
+        </div>
+      </div>
+    </div>
+  </main>
 </div>

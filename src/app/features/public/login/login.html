@@ -1,30 +1,52 @@
 <p-toast position="top-right" />
-<div class="flex justify-content-center align-items-center">
-  <div class="flex flex-column gap-3">
-    <h1>Login</h1>
-    <div>
-      <p-floatlabel variant="on">
-        <input pInputText id="username" name="username" [(ngModel)]="loginRequest.username" autocomplete="off" />
-        <label for="on_label">Username</label>
-      </p-floatlabel>
-      @if (hasError('username'))  {
-        <small class="text-red-500">{{getErrorMsg('username')}}</small>
-      }
-    </div>
-    <div>
-      <p-floatlabel variant="on">
-        <input pInputText type="password"  id="password" name="password" autocomplete="off" [(ngModel)]="loginRequest.password" />
-        <label for="on_label">Password</label>
-      </p-floatlabel>
-      @if (hasError('password'))  {
-        <small class="text-red-500">{{getErrorMsg('password')}}</small>
-      }
-    </div>
-    <div>
-      <p-button label="Login" (onClick)="login()" />
-    </div>
-    <div>
-      <p-button label="Register" variant="text" severity="info" (onClick)="navigateToRegister()" />
+<div class="auth-page">
+  <a href="/" class="auth-back-link" title="Back to home">
+    <span class="auth-back-link__icon"><i class="pi pi-box"></i></span>
+    <span class="auth-back-link__text">StockPro</span>
+  </a>
+
+  <div class="auth-page__center flex justify-content-center align-items-center">
+    <div class="auth-card">
+      <div class="auth-card__header">
+        <span class="auth-card__icon"><i class="pi pi-box"></i></span>
+        <h1 class="auth-card__title">Welcome back</h1>
+        <p class="auth-card__subtitle">Sign in to manage your inventory</p>
+      </div>
+
+      <div class="auth-card__form flex flex-column gap-4">
+        <div class="field">
+          <div class="field-control">
+            <span class="field-control__icon"><i class="pi pi-user"></i></span>
+            <p-floatlabel variant="on" class="field-control__label">
+              <input pInputText id="username" name="username" [(ngModel)]="loginRequest.username" autocomplete="off" class="w-full" />
+              <label for="username">Username</label>
+            </p-floatlabel>
+          </div>
+          @if (hasError('username'))  {
+            <small class="text-red-500">{{getErrorMsg('username')}}</small>
+          }
+        </div>
+
+        <div class="field">
+          <div class="field-control">
+            <span class="field-control__icon"><i class="pi pi-lock"></i></span>
+            <p-floatlabel variant="on" class="field-control__label">
+              <input pInputText type="password" id="password" name="password" autocomplete="off" [(ngModel)]="loginRequest.password" class="w-full" />
+              <label for="password">Password</label>
+            </p-floatlabel>
+          </div>
+          @if (hasError('password'))  {
+            <small class="text-red-500">{{getErrorMsg('password')}}</small>
+          }
+        </div>
+
+        <p-button label="Login" icon="pi pi-sign-in" class="w-full" (onClick)="login()" />
+
+        <div class="auth-card__footer">
+          <span class="auth-card__footer-text">Don't have an account?</span>
+          <p-button label="Register" variant="text" severity="info" (onClick)="navigateToRegister()" />
+        </div>
+      </div>
     </div>
   </div>
 </div>

@@ -1,13 +1,22 @@
-<div>
-  <!-- Menu avec bouton Logout aligné à droite -->
-  <div class="flex justify-content-end">
-    <p-button label="Logout" (onClick)="logout()" />
-  </div>
+<div class="admin-shell">
+  <header class="admin-topbar">
+    <div class="admin-topbar__brand">
+      <span class="admin-topbar__icon"><i class="pi pi-shield"></i></span>
+      <div class="admin-topbar__titles">
+        <span class="admin-topbar__title">Platform Administration</span>
+        <span class="admin-topbar__subtitle">Manage tenants across the platform</span>
+      </div>
+    </div>
 
-  <div>
+    <!-- Menu avec bouton Logout aligné à droite -->
+    <div class="flex justify-content-end">
+      <p-button label="Logout" icon="pi pi-sign-out" severity="secondary" variant="outlined" (onClick)="logout()" />
+    </div>
+  </header>
+
+  <main class="admin-content">
     <!-- Zone où les routes enfants s'affichent -->
     <!-- TenantList s'affiche ici via router-outlet -->
     <router-outlet />
-  </div>
-
+  </main>
 </div>
